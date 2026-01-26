@@ -30,3 +30,6 @@ Cypress.on('uncaught:exception', (err, runnable) => {
   // Let other real errors fail the test
   return true
 })
+Cypress.on('window:before:load', (win) => {
+  win.AOS?.init({ disable: true })
+})
